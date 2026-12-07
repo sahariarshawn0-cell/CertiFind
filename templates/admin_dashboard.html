@@ -1,16 +1,12 @@
-
 <!DOCTYPE html>
 <html lang="en">
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-
     <title>Admin Dashboard - CertiFind</title>
 
     <style>
-        * {
-            box-sizing: border-box;
-        }
+        * { box-sizing: border-box; }
 
         body {
             margin: 0;
@@ -28,10 +24,7 @@
             box-shadow: 0 2px 10px #00000010;
         }
 
-        header h2 {
-            color: #2563eb;
-            margin: 0;
-        }
+        header h2 { color: #2563eb; margin: 0; }
 
         .logout {
             color: #dc2626;
@@ -45,17 +38,9 @@
             padding: 20px;
         }
 
-        .welcome {
-            margin-bottom: 30px;
-        }
-
-        .welcome h1 {
-            margin-bottom: 10px;
-        }
-
-        .welcome p {
-            color: #64748b;
-        }
+        .welcome { margin-bottom: 30px; }
+        .welcome h1 { margin-bottom: 10px; }
+        .welcome p, .note { color: #64748b; }
 
         .card {
             background: white;
@@ -65,10 +50,7 @@
             margin-bottom: 25px;
         }
 
-        .card h2 {
-            margin-top: 0;
-            color: #2563eb;
-        }
+        .card h2 { margin-top: 0; color: #2563eb; }
 
         label {
             display: block;
@@ -95,14 +77,8 @@
             cursor: pointer;
         }
 
-        button:hover {
-            background: #1d4ed8;
-        }
-
-        .note {
-            color: #64748b;
-            font-size: 14px;
-        }
+        button:hover { background: #1d4ed8; }
+        .note { font-size: 14px; }
 
         .certificate-item {
             padding: 20px 0;
@@ -118,6 +94,40 @@
         .certificate-item p {
             color: #64748b;
             overflow-wrap: anywhere;
+        }
+
+        .certificate-list {
+            margin: 16px 0;
+            padding: 14px 18px;
+            background: #f8fafc;
+            border: 1px solid #e2e8f0;
+            border-radius: 9px;
+        }
+
+        .certificate-list h4 {
+            margin: 0 0 12px;
+            color: #334155;
+        }
+
+        .certificate-row {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            gap: 12px;
+            padding: 10px 0;
+            border-top: 1px solid #e2e8f0;
+        }
+
+        .certificate-name {
+            font-weight: bold;
+            overflow-wrap: anywhere;
+        }
+
+        .individual-download {
+            flex-shrink: 0;
+            color: #2563eb;
+            text-decoration: none;
+            font-weight: bold;
         }
 
         .download-link {
@@ -142,228 +152,211 @@
             cursor: pointer;
         }
 
-        .delete-button:hover {
-            background: #b91c1c;
-        }
-
+        .delete-button:hover { background: #b91c1c; }
         .delete-button:disabled {
             background: #94a3b8;
             cursor: not-allowed;
         }
 
         @media (max-width: 600px) {
-            .card {
-                padding: 20px;
+            .card { padding: 20px; }
+            header { padding: 18px 5%; }
+            .certificate-row {
+                align-items: flex-start;
+                flex-direction: column;
             }
-
-            header {
-                padding: 18px 5%;
-            }
+            .individual-download { padding-top: 3px; }
         }
     </style>
 </head>
 
 <body>
-
     <header>
         <h2>CertiFind Admin</h2>
         <a class="logout" href="/admin/logout">Logout</a>
     </header>
 
     <main class="container">
-
         <section class="welcome">
             <h1>Welcome, Admin!</h1>
             <p>Manage and upload your certificates here.</p>
         </section>
 
-        <!-- Upload Certificates -->
-
         <section class="card">
-
             <h2>Upload Certificates</h2>
-
-            <form method="POST"
-                  action="/admin/upload"
-                  enctype="multipart/form-data">
-
-                <label>Event Name</label>
-
+            <form method="POST" action="/admin/upload" enctype="multipart/form-data">
+                <label for="event_name">Event Name</label>
                 <input
+                    id="event_name"
                     type="text"
                     name="event_name"
                     placeholder="Enter Event Name"
                     required
                 >
 
-                <label>Select Certificate PDF</label>
-
+                <label for="certificate_file">Select Certificate PDF</label>
                 <input
+                    id="certificate_file"
                     type="file"
                     name="certificate_file"
                     accept=".pdf,application/pdf"
                     required
                 >
 
-                <button type="submit">
-                    Upload Certificates
-                </button>
-
+                <button type="submit">Upload Certificates</button>
             </form>
-
-            <p class="note">
-                Upload your event certificates in PDF format.
-            </p>
-
+            <p class="note">Upload your event certificates in PDF format.</p>
         </section>
 
-        <!-- Certificate Management -->
-
         <section class="card">
-
             <h2>Certificate Management</h2>
-
             <div id="certificate-list">
                 <p>Loading certificates...</p>
             </div>
-
         </section>
-
     </main>
 
     <script>
-
         async function loadCertificates() {
-
             const list = document.getElementById("certificate-list");
 
             try {
-
                 const response = await fetch("/admin/certificates");
+
+                if (response.status === 401) {
+                    window.location.href = "/admin";
+                    return;
+                }
 
                 if (!response.ok) {
                     throw new Error("Could not load certificates");
                 }
 
                 const certificates = await response.json();
-
                 list.replaceChildren();
 
-                if (certificates.length === 0) {
+                if (!Array.isArray(certificates) || certificates.length === 0) {
                     list.textContent = "No certificates uploaded yet.";
                     return;
                 }
 
-                // Group certificate records by original uploaded PDF
+                // Group individual certificate records by their original uploaded PDF.
                 const groupedFiles = new Map();
 
                 certificates.forEach(certificate => {
+                    const key = certificate.file_name;
 
-                    if (!groupedFiles.has(certificate.file_name)) {
-                        groupedFiles.set(certificate.file_name, {
-                            file_name: certificate.file_name,
-                            event_name: certificate.event_name,
-                            uploaded_at: certificate.uploaded_at,
-                            count: 0
+                    if (!groupedFiles.has(key)) {
+                        groupedFiles.set(key, {
+                            file_name: key,
+                            event_name: certificate.event_name || "Unnamed Event",
+                            uploaded_at: certificate.uploaded_at || "Not available",
+                            certificates: []
                         });
                     }
 
-                    groupedFiles.get(certificate.file_name).count++;
-
+                    groupedFiles.get(key).certificates.push(certificate);
                 });
 
                 groupedFiles.forEach(file => {
-
                     const item = document.createElement("div");
                     item.className = "certificate-item";
 
                     const heading = document.createElement("h3");
                     heading.textContent = file.event_name;
 
-                    const fileInfo = document.createElement("p");
-                    fileInfo.textContent = "File: " + file.file_name;
-
                     const countInfo = document.createElement("p");
                     countInfo.textContent =
-                        "Total certificates: " + file.count;
+                        "Total certificates: " + file.certificates.length;
 
                     const uploadInfo = document.createElement("p");
-                    uploadInfo.textContent =
-                        "Uploaded: " + file.uploaded_at;
+                    uploadInfo.textContent = "Uploaded: " + file.uploaded_at;
+
+                    const certificateBox = document.createElement("div");
+                    certificateBox.className = "certificate-list";
+
+                    const certificateHeading = document.createElement("h4");
+                    certificateHeading.textContent = "Individual Certificates";
+                    certificateBox.appendChild(certificateHeading);
+
+                    file.certificates.forEach((certificate, index) => {
+                        const row = document.createElement("div");
+                        row.className = "certificate-row";
+
+                        const name = document.createElement("span");
+                        name.className = "certificate-name";
+                        name.textContent =
+                            (index + 1) + ". " +
+                            (certificate.certificate_name || "Name not detected");
+
+                        const download = document.createElement("a");
+                        download.className = "individual-download";
+                        download.href =
+                            "/certificate/download/" +
+                            encodeURIComponent(certificate.id);
+                        download.textContent = "Download certificate";
+
+                        row.appendChild(name);
+                        row.appendChild(download);
+                        certificateBox.appendChild(row);
+                    });
 
                     const downloadLink = document.createElement("a");
                     downloadLink.className = "download-link";
                     downloadLink.href =
                         "/admin/download/" + encodeURIComponent(file.file_name);
-                    downloadLink.textContent = "Download PDF";
+                    downloadLink.textContent = "Download Original PDF";
 
                     const deleteButton = document.createElement("button");
                     deleteButton.className = "delete-button";
                     deleteButton.textContent = "Delete PDF";
 
                     deleteButton.addEventListener("click", async function() {
-
                         const confirmed = confirm(
-                            "Are you sure you want to delete this PDF and all its individual certificates?"
+                            "Are you sure you want to delete this original PDF and all its individual certificates?"
                         );
 
-                        if (!confirmed) {
-                            return;
-                        }
+                        if (!confirmed) return;
 
                         deleteButton.disabled = true;
                         deleteButton.textContent = "Deleting...";
 
                         try {
-
                             const deleteResponse = await fetch(
                                 "/admin/delete/" + encodeURIComponent(file.file_name),
-                                {
-                                    method: "POST"
-                                }
+                                { method: "POST" }
                             );
 
                             if (!deleteResponse.ok) {
-                                throw new Error("Delete failed");
+                                const errorData = await deleteResponse.json().catch(() => ({}));
+                                throw new Error(errorData.detail || "Delete failed");
                             }
 
                             alert("PDF and its certificates deleted successfully!");
-
                             await loadCertificates();
-
                         } catch (error) {
-
-                            alert("Could not delete the PDF. Please try again.");
-
+                            alert("Could not delete the PDF: " + error.message);
                             deleteButton.disabled = false;
                             deleteButton.textContent = "Delete PDF";
-
                         }
-
                     });
 
                     item.appendChild(heading);
-                    item.appendChild(fileInfo);
                     item.appendChild(countInfo);
                     item.appendChild(uploadInfo);
+                    item.appendChild(certificateBox);
                     item.appendChild(downloadLink);
                     item.appendChild(deleteButton);
-
                     list.appendChild(item);
-
                 });
 
             } catch (error) {
-
-                list.textContent = "Could not load certificates.";
-
+                list.textContent =
+                    "Could not load certificates. Please refresh the page or log in again.";
             }
-
         }
 
         loadCertificates();
-
     </script>
-
 </body>
 </html>
