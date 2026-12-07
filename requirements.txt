@@ -1,0 +1,11 @@
+fastapi
+uvicorn
+pymupdf
+opencv-python-headless
+pytesseract
+pillow
+python-multipart
+jinja2
+python-dotenv
+itsdangerous
+supabase
