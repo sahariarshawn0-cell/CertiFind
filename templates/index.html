@@ -1,0 +1,348 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>CertiFind - Find Your Certificate</title>
+
+    <style>
+        * {
+            box-sizing: border-box;
+        }
+
+        body {
+            margin: 0;
+            font-family: Arial, sans-serif;
+            background: #f8fafc;
+            color: #1e293b;
+        }
+
+        header {
+            background: white;
+            padding: 20px 7%;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            box-shadow: 0 2px 10px #00000010;
+        }
+
+        header h2 {
+            color: #2563eb;
+            margin: 0;
+            font-size: 26px;
+        }
+
+        .admin-button {
+            background: #2563eb;
+            color: white;
+            text-decoration: none;
+            padding: 11px 18px;
+            border-radius: 8px;
+            font-weight: bold;
+        }
+
+        .admin-button:hover {
+            background: #1d4ed8;
+        }
+
+        .hero {
+            text-align: center;
+            padding: 75px 20px 35px;
+        }
+
+        .hero h1 {
+            font-size: 42px;
+            margin-bottom: 15px;
+            color: #0f172a;
+        }
+
+        .hero p {
+            color: #64748b;
+            font-size: 18px;
+        }
+
+        .search-card {
+            max-width: 650px;
+            margin: 20px auto 60px;
+            background: white;
+            padding: 35px;
+            border-radius: 15px;
+            box-shadow: 0 5px 25px #0000000d;
+        }
+
+        label {
+            display: block;
+            font-weight: bold;
+            margin: 18px 0 8px;
+        }
+
+        input {
+            width: 100%;
+            padding: 14px;
+            border: 1px solid #cbd5e1;
+            border-radius: 8px;
+            font-size: 16px;
+        }
+
+        input:focus {
+            outline: none;
+            border-color: #2563eb;
+        }
+
+        .search-button {
+            width: 100%;
+            margin-top: 25px;
+            padding: 15px;
+            background: #2563eb;
+            color: white;
+            border: none;
+            border-radius: 8px;
+            font-size: 17px;
+            font-weight: bold;
+            cursor: pointer;
+        }
+
+        .search-button:hover {
+            background: #1d4ed8;
+        }
+
+        .search-button:disabled {
+            background: #94a3b8;
+            cursor: not-allowed;
+        }
+
+        #results {
+            max-width: 650px;
+            margin: -35px auto 60px;
+            padding: 0 20px;
+        }
+
+        .result-item {
+            background: white;
+            padding: 22px;
+            margin-bottom: 15px;
+            border-radius: 10px;
+            border: 1px solid #e2e8f0;
+        }
+
+        .result-item h3 {
+            margin-top: 0;
+            color: #2563eb;
+        }
+
+        .download-link {
+            display: inline-block;
+            margin-top: 10px;
+            padding: 10px 16px;
+            background: #16a34a;
+            color: white;
+            text-decoration: none;
+            border-radius: 7px;
+            font-weight: bold;
+        }
+
+        .download-link:hover {
+            background: #15803d;
+        }
+
+        .message {
+            text-align: center;
+            color: #64748b;
+            padding: 20px;
+        }
+
+        footer {
+            text-align: center;
+            padding: 25px;
+            background: white;
+            color: #64748b;
+        }
+
+        @media (max-width: 600px) {
+            header {
+                padding: 18px 5%;
+            }
+
+            header h2 {
+                font-size: 21px;
+            }
+
+            .admin-button {
+                padding: 9px 12px;
+                font-size: 13px;
+            }
+
+            .hero h1 {
+                font-size: 32px;
+            }
+
+            .search-card {
+                margin: 15px;
+                padding: 25px 20px;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+    <header>
+        <h2>CertiFind</h2>
+
+        <a href="/admin" class="admin-button">
+            Admin Dashboard
+        </a>
+    </header>
+
+    <section class="hero">
+        <h1>Find Your Certificate</h1>
+
+        <p>
+            Search and download your certificate easily.
+        </p>
+    </section>
+
+    <section class="search-card">
+
+        <form id="searchForm">
+
+            <label for="personName">
+                Your Full Name
+            </label>
+
+            <input
+                type="text"
+                id="personName"
+                placeholder="Enter your full name"
+                required
+            >
+
+            <label for="eventName">
+                Event Name
+            </label>
+
+            <input
+                type="text"
+                id="eventName"
+                placeholder="Enter event name"
+                required
+            >
+
+            <button
+                type="submit"
+                class="search-button"
+                id="searchButton"
+            >
+                Search Certificate
+            </button>
+
+        </form>
+
+    </section>
+
+    <section id="results"></section>
+
+    <footer>
+        <p>© 2026 CertiFind. All Rights Reserved.</p>
+    </footer>
+
+    <script>
+
+        const searchForm = document.getElementById("searchForm");
+        const results = document.getElementById("results");
+        const searchButton = document.getElementById("searchButton");
+
+        searchForm.addEventListener("submit", async function(event) {
+
+            event.preventDefault();
+
+            const name = document.getElementById("personName").value.trim();
+            const eventName = document.getElementById("eventName").value.trim();
+
+            if (!name || !eventName) {
+                results.textContent = "Please enter your name and event name.";
+                return;
+            }
+
+            searchButton.disabled = true;
+            searchButton.textContent = "Searching...";
+            results.textContent = "Searching for your certificate...";
+
+            try {
+
+                const response = await fetch(
+                    `/search?name=${encodeURIComponent(name)}&event=${encodeURIComponent(eventName)}`
+                );
+
+                if (!response.ok) {
+                    throw new Error("Search failed");
+                }
+
+                const certificates = await response.json();
+
+                results.replaceChildren();
+
+                if (certificates.length === 0) {
+
+                    results.textContent =
+                        "No certificate found. Please check your name and event name.";
+
+                    results.className = "message";
+
+                    return;
+                }
+
+                const heading = document.createElement("h2");
+                heading.textContent = "Your Certificates";
+                results.appendChild(heading);
+
+                certificates.forEach(certificate => {
+
+                    const item = document.createElement("div");
+                    item.className = "result-item";
+
+                    const nameHeading = document.createElement("h3");
+                    nameHeading.textContent =
+                        certificate.certificate_name || "Certificate";
+
+                    const eventParagraph = document.createElement("p");
+                    eventParagraph.textContent =
+                        "Event: " + certificate.event_name;
+
+                    const downloadLink = document.createElement("a");
+                    downloadLink.className = "download-link";
+                    downloadLink.href =
+                        `/certificate/download/${certificate.id}`;
+
+                    downloadLink.textContent = "Download Certificate";
+
+                    item.appendChild(nameHeading);
+                    item.appendChild(eventParagraph);
+                    item.appendChild(downloadLink);
+
+                    results.appendChild(item);
+
+                });
+
+            } catch (error) {
+
+                results.textContent =
+                    "Something went wrong. Please try again.";
+
+                results.className = "message";
+
+            } finally {
+
+                searchButton.disabled = false;
+                searchButton.textContent = "Search Certificate";
+
+            }
+
+        });
+
+    </script>
+
+</body>
+</html>
