@@ -48,12 +48,6 @@ app.mount(
     name="static"
 )
 
-app.mount(
-    "/static",
-    StaticFiles(directory=BASE_DIR / "static"),
-    name="static"
-)
-
 app.add_middleware(
     SessionMiddleware,
     secret_key=SECRET_KEY,
