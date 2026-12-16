@@ -11,308 +11,534 @@
     <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
 
     <style>
+        :root {
+            --bg: #030817;
+            --surface: #0b162b;
+            --surface-light: #111f38;
+            --blue: #168cff;
+            --purple: #6555ed;
+            --text: #f5f8ff;
+            --muted: #91a3bd;
+            --border: rgba(255,255,255,.1);
+        }
+
         * {
             box-sizing: border-box;
+            margin: 0;
+            padding: 0;
         }
 
         body {
-            margin: 0;
             font-family: 'Inter', sans-serif;
-            background: #f5f6fc;
-            color: #172554;
+            background: var(--bg);
+            color: var(--text);
+            min-height: 100vh;
+            overflow-x: hidden;
+        }
+
+        /* BACKGROUND GLOW */
+
+        .ambient {
+            position: fixed;
+            z-index: -1;
+            pointer-events: none;
+            border-radius: 50%;
+            filter: blur(130px);
+            opacity: .18;
+        }
+
+        .ambient-one {
+            width: 550px;
+            height: 450px;
+            background: #087fe8;
+            top: -260px;
+            left: -200px;
+        }
+
+        .ambient-two {
+            width: 500px;
+            height: 500px;
+            background: #4939d7;
+            bottom: -280px;
+            right: -200px;
         }
 
         /* HEADER */
 
         header {
-            background: white;
-            padding: 18px 7%;
+            padding: 19px 7%;
             display: flex;
             justify-content: space-between;
             align-items: center;
-            box-shadow: 0 2px 15px #1e293b0c;
+            background: rgba(3,8,23,.85);
+            border-bottom: 1px solid var(--border);
+            backdrop-filter: blur(20px);
+            position: sticky;
+            top: 0;
+            z-index: 10;
         }
 
         header h2 {
-            margin: 0;
             font-size: 25px;
             font-weight: 800;
-            background: linear-gradient(110deg, #2563eb, #713ee8);
-            -webkit-background-clip: text;
-            -webkit-text-fill-color: transparent;
+            letter-spacing: -1px;
+            color: white;
+        }
+
+        header h2 span {
+            color: #62b9ff;
         }
 
         .header-actions {
             display: flex;
             align-items: center;
-            gap: 20px;
+            gap: 15px;
+        }
+
+        .home-link,
+        .logout {
+            text-decoration: none;
+            padding: 11px 16px;
+            border-radius: 9px;
+            font-size: 12px;
+            font-weight: 700;
+            transition: .25s;
         }
 
         .home-link {
-            text-decoration: none;
-            color: white;
-            background: linear-gradient(110deg, #2563eb, #713ee8);
-            padding: 11px 17px;
-            border-radius: 8px;
-            font-size: 13px;
-            font-weight: 700;
-            transition: .2s;
+            color: #c6ddf8;
+            border: 1px solid var(--border);
+            background: #ffffff08;
         }
 
         .home-link:hover {
-            transform: translateY(-2px);
-            box-shadow: 0 5px 15px #6048df35;
+            background: #ffffff15;
+            border-color: #299bff;
+            color: white;
         }
 
         .logout {
-            color: #e05263;
-            text-decoration: none;
-            font-weight: 700;
-            font-size: 14px;
+            color: #ff9aa7;
+            background: #ff536415;
+            border: 1px solid #ff53642b;
+        }
+
+        .logout:hover {
+            background: #ff53642b;
         }
 
         /* MAIN CONTAINER */
 
         .container {
-            max-width: 1100px;
-            margin: 45px auto;
-            padding: 0 24px;
+            max-width: 1150px;
+            margin: 48px auto;
+            padding: 0 25px;
         }
 
+        /* WELCOME */
+
         .welcome {
-            margin-bottom: 30px;
+            margin-bottom: 35px;
+        }
+
+        .welcome-tag {
+            display: inline-block;
+            color: #68bdff;
+            font-size: 10px;
+            letter-spacing: 2px;
+            font-weight: 700;
+            margin-bottom: 13px;
         }
 
         .welcome h1 {
-            font-size: 30px;
-            margin: 0 0 10px;
-            color: #172554;
+            font-size: clamp(26px, 4vw, 35px);
+            letter-spacing: -1.2px;
+            margin-bottom: 11px;
         }
 
         .welcome p {
-            color: #718096;
-            margin: 0;
-            font-size: 15px;
+            color: var(--muted);
+            font-size: 14px;
+            line-height: 1.7;
         }
 
-        /* CARDS */
+        /* STATISTICS */
+
+        .stats-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 17px;
+            margin-bottom: 35px;
+        }
+
+        .stat-card {
+            position: relative;
+            overflow: hidden;
+            padding: 23px;
+            border-radius: 15px;
+            background: linear-gradient(145deg, #111f38, #091528);
+            border: 1px solid var(--border);
+            box-shadow: 0 12px 35px #00000020;
+        }
+
+        .stat-card::after {
+            content: "";
+            position: absolute;
+            width: 100px;
+            height: 100px;
+            border-radius: 50%;
+            background: #168cff;
+            filter: blur(65px);
+            opacity: .2;
+            right: -35px;
+            top: -40px;
+        }
+
+        .stat-label {
+            color: #8da3bf;
+            font-size: 12px;
+            font-weight: 600;
+            margin-bottom: 15px;
+        }
+
+        .stat-value {
+            color: white;
+            font-size: 32px;
+            font-weight: 800;
+            letter-spacing: -1px;
+        }
+
+        .stat-icon {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            width: 34px;
+            height: 34px;
+            margin-bottom: 16px;
+            border-radius: 9px;
+            background: #168cff20;
+            color: #79c5ff;
+            font-size: 17px;
+        }
+
+        /* GENERAL CARD */
 
         .card {
-            background: white;
             padding: 30px;
-            border-radius: 18px;
-            box-shadow: 0 8px 30px #26356b0a;
             margin-bottom: 25px;
-            border: 1px solid #edf0fa;
+            border-radius: 17px;
+            background: linear-gradient(145deg, #101e36, #091528);
+            border: 1px solid var(--border);
+            box-shadow: 0 15px 45px #00000022;
         }
 
-        .card h2 {
-            margin: 0 0 24px;
+        .section-header {
+            margin-bottom: 25px;
+        }
+
+        .section-tag {
+            display: inline-block;
+            color: #69bdff;
+            font-size: 10px;
+            letter-spacing: 2px;
+            font-weight: 700;
+            margin-bottom: 10px;
+        }
+
+        .section-header h2 {
             font-size: 21px;
-            color: #315ce7;
+            margin-bottom: 8px;
         }
 
-        /* FORM */
+        .section-header p {
+            color: var(--muted);
+            font-size: 12px;
+            line-height: 1.7;
+        }
+
+        /* UPLOAD FORM */
 
         label {
             display: block;
-            margin: 20px 0 9px;
+            color: #dce9fa;
+            font-size: 13px;
             font-weight: 600;
-            font-size: 14px;
-            color: #334155;
+            margin-bottom: 10px;
+        }
+
+        .form-group {
+            margin-bottom: 22px;
         }
 
         input[type="text"] {
             width: 100%;
-            padding: 15px;
-            border: 1px solid #dce2ee;
+            padding: 15px 16px;
+            border: 1px solid #ffffff18;
+            background: #050f21;
+            color: white;
             border-radius: 10px;
-            font-size: 15px;
             font-family: inherit;
+            font-size: 14px;
             outline: none;
-            transition: .2s;
+            transition: .25s;
+        }
+
+        input[type="text"]::placeholder {
+            color: #657891;
         }
 
         input[type="text"]:focus {
-            border-color: #6555e9;
-            box-shadow: 0 0 0 3px #6555e91a;
+            border-color: #279dff;
+            box-shadow: 0 0 0 3px #168cff18;
         }
 
         .file-area {
-            border: 2px dashed #c9cffa;
-            background: #f8f8ff;
+            border: 1.5px dashed #3479b5;
+            background: #08172b;
             border-radius: 13px;
-            padding: 28px;
+            padding: 35px 20px;
             text-align: center;
-            transition: .2s;
+            transition: .25s;
         }
 
         .file-area:hover {
-            border-color: #6555e9;
-            background: #f3f2ff;
+            border-color: #58baff;
+            background: #0c203c;
+        }
+
+        .upload-icon {
+            font-size: 32px;
+            margin-bottom: 13px;
+            color: #75c5ff;
+        }
+
+        .file-area h3 {
+            font-size: 14px;
+            margin-bottom: 8px;
         }
 
         .file-area p {
-            color: #64748b;
-            font-size: 14px;
-            margin: 0 0 15px;
+            color: #849ab6;
+            font-size: 11px;
+            margin-bottom: 18px;
         }
 
         input[type="file"] {
             width: 100%;
+            max-width: 350px;
+            color: #9eb1c9;
             font-family: inherit;
-            font-size: 14px;
-            color: #475569;
+            font-size: 12px;
+        }
+
+        input[type="file"]::file-selector-button {
+            background: #152b48;
+            color: #a8d8ff;
+            border: 1px solid #315c85;
+            padding: 9px 13px;
+            border-radius: 7px;
+            margin-right: 12px;
+            font-weight: 600;
+            cursor: pointer;
         }
 
         button {
-            margin-top: 22px;
-            padding: 14px 24px;
-            background: linear-gradient(110deg, #2563eb, #713ee8);
-            color: white;
-            border: none;
-            border-radius: 9px;
-            font-size: 15px;
-            font-weight: 700;
-            cursor: pointer;
             font-family: inherit;
-            transition: .2s;
+            cursor: pointer;
         }
 
-        button:hover {
-            transform: translateY(-1px);
-            box-shadow: 0 7px 18px #6048df35;
+        .upload-button {
+            width: 100%;
+            padding: 15px;
+            margin-top: 5px;
+            border: none;
+            border-radius: 10px;
+            background: linear-gradient(110deg, #087fe8, #6251e8);
+            color: white;
+            font-size: 14px;
+            font-weight: 700;
+            box-shadow: 0 8px 25px #087fe833;
+            transition: .25s;
         }
 
-        button:disabled {
+        .upload-button:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 12px 30px #087fe855;
+        }
+
+        .upload-button:disabled {
             opacity: .6;
             cursor: not-allowed;
             transform: none;
         }
 
         .note {
-            font-size: 13px;
-            color: #8490a5;
-            margin-bottom: 0;
+            color: #71849e;
+            font-size: 11px;
+            margin-top: 16px;
+            line-height: 1.7;
         }
 
         /* CERTIFICATE MANAGEMENT */
 
         .certificate-item {
-            padding: 24px;
-            border: 1px solid #e9edfa;
-            border-radius: 14px;
-            margin-bottom: 18px;
-            background: #fff;
+            padding: 23px;
+            margin-bottom: 17px;
+            background: #081528;
+            border: 1px solid #ffffff13;
+            border-radius: 13px;
+            transition: .25s;
+        }
+
+        .certificate-item:hover {
+            border-color: #168cff50;
         }
 
         .certificate-item h3 {
-            margin: 0 0 12px;
-            font-size: 19px;
-            color: #253b78;
+            color: #e8f5ff;
+            font-size: 17px;
+            margin-bottom: 13px;
             overflow-wrap: anywhere;
         }
 
         .certificate-item p {
-            color: #718096;
-            font-size: 13px;
+            color: #8da3bd;
+            font-size: 12px;
             margin: 7px 0;
             overflow-wrap: anywhere;
         }
 
+        .event-badge {
+            display: inline-block;
+            color: #7bc8ff;
+            background: #168cff15;
+            border: 1px solid #168cff30;
+            padding: 6px 10px;
+            border-radius: 30px;
+            font-size: 9px;
+            letter-spacing: 1px;
+            font-weight: 700;
+            margin-bottom: 13px;
+        }
+
         .certificate-list {
             margin: 20px 0;
-            padding: 17px;
-            background: #f8f9ff;
-            border: 1px solid #e8ebfa;
-            border-radius: 11px;
+            padding: 18px;
+            background: #0d1c32;
+            border: 1px solid #ffffff10;
+            border-radius: 10px;
         }
 
         .certificate-list h4 {
-            margin: 0 0 12px;
-            color: #334155;
-            font-size: 14px;
+            color: #c5d8f0;
+            font-size: 12px;
+            margin-bottom: 13px;
         }
 
         .certificate-row {
             display: flex;
             justify-content: space-between;
             align-items: center;
-            gap: 12px;
+            gap: 15px;
             padding: 13px 0;
-            border-top: 1px solid #e9ecf5;
+            border-top: 1px solid #ffffff0e;
         }
 
         .certificate-name {
+            color: #d9e8f8;
+            font-size: 12px;
             font-weight: 600;
-            font-size: 14px;
             overflow-wrap: anywhere;
         }
 
         .individual-download {
             flex-shrink: 0;
-            color: #5145d8;
+            color: #73c3ff;
             text-decoration: none;
-            font-size: 13px;
+            font-size: 11px;
             font-weight: 700;
+            transition: .2s;
         }
 
         .individual-download:hover {
+            color: white;
             text-decoration: underline;
         }
 
+        /* ACTION BUTTONS */
+
         .download-link {
             display: inline-block;
-            margin-top: 5px;
-            padding: 11px 16px;
-            background: #edf2ff;
-            color: #315ce7;
+            margin: 6px 6px 0 0;
+            padding: 11px 15px;
+            background: #168cff18;
+            border: 1px solid #168cff35;
+            color: #85ccff;
             text-decoration: none;
             border-radius: 8px;
-            font-size: 13px;
+            font-size: 11px;
             font-weight: 700;
+            transition: .2s;
         }
 
         .download-link:hover {
-            background: #e1e9ff;
+            background: #168cff30;
+            color: white;
         }
 
         .delete-button {
-            margin: 5px 0 0 8px;
-            padding: 11px 16px;
-            background: #fff0f1;
-            color: #dc3545;
-            border: 1px solid #ffdadd;
+            margin: 6px 0 0;
+            padding: 11px 15px;
+            background: #ff536414;
+            border: 1px solid #ff536435;
+            color: #ff9ba6;
             border-radius: 8px;
-            font-size: 13px;
+            font-size: 11px;
             font-weight: 700;
+            transition: .2s;
         }
 
         .delete-button:hover {
-            background: #ffe2e5;
-            box-shadow: none;
-            transform: none;
+            background: #ff536428;
         }
 
         .delete-button:disabled {
-            background: #f1f5f9;
-            color: #94a3b8;
+            opacity: .5;
+            cursor: not-allowed;
         }
+
+        /* EMPTY / MESSAGE */
 
         .empty-state {
-            padding: 30px 15px;
+            padding: 35px 20px;
             text-align: center;
-            color: #8290a5;
-            background: #f8f9ff;
+            color: #8299b5;
+            background: #081528;
+            border: 1px dashed #ffffff1a;
             border-radius: 12px;
-            font-size: 14px;
+            font-size: 12px;
+            line-height: 1.7;
         }
 
-        /* MOBILE RESPONSIVE */
+        /* FOOTER */
 
-        @media (max-width: 600px) {
+        footer {
+            text-align: center;
+            padding: 25px;
+            border-top: 1px solid var(--border);
+            color: #71849e;
+            font-size: 11px;
+        }
+
+        footer span {
+            color: #7bc5ff;
+        }
+
+        /* RESPONSIVE */
+
+        @media (max-width: 650px) {
             header {
-                padding: 17px 5%;
+                padding: 16px 5%;
             }
 
             header h2 {
@@ -320,16 +546,13 @@
             }
 
             .header-actions {
-                gap: 10px;
+                gap: 8px;
             }
 
-            .home-link {
-                padding: 9px 10px;
-                font-size: 11px;
-            }
-
+            .home-link,
             .logout {
-                font-size: 12px;
+                padding: 9px 10px;
+                font-size: 10px;
             }
 
             .container {
@@ -337,26 +560,41 @@
                 padding: 0 16px;
             }
 
-            .welcome h1 {
-                font-size: 25px;
+            .stats-grid {
+                grid-template-columns: 1fr;
+                gap: 12px;
+            }
+
+            .stat-card {
+                padding: 19px;
+            }
+
+            .stat-icon {
+                margin-bottom: 10px;
+            }
+
+            .stat-value {
+                font-size: 27px;
             }
 
             .card {
-                padding: 21px;
+                padding: 22px 18px;
             }
 
             .certificate-row {
                 align-items: flex-start;
                 flex-direction: column;
+                gap: 8px;
             }
 
             .file-area {
-                padding: 20px;
+                padding: 25px 12px;
             }
+        }
 
-            .download-link,
-            .delete-button {
-                margin: 7px 5px 0 0;
+        @media (prefers-reduced-motion: reduce) {
+            *, *::before, *::after {
+                transition-duration: .01ms !important;
             }
         }
     </style>
@@ -364,84 +602,182 @@
 
 <body>
 
+    <div class="ambient ambient-one"></div>
+    <div class="ambient ambient-two"></div>
+
     <!-- HEADER -->
 
     <header>
-        <h2>CertiFind Admin.</h2>
+
+        <h2>Certi<span>Find.</span></h2>
 
         <div class="header-actions">
             <a class="home-link" href="/">← Back to Home</a>
             <a class="logout" href="/admin/logout">Logout ↗</a>
         </div>
-    </header>
 
-    <!-- MAIN CONTENT -->
+    </header>
 
     <main class="container">
 
+        <!-- WELCOME -->
+
         <section class="welcome">
-            <h1>Welcome, Admin! 👋</h1>
-            <p>Manage, upload and organize your event certificates.</p>
+
+            <span class="welcome-tag">ADMINISTRATION / OVERVIEW</span>
+
+            <h1>Welcome Back, Admin.</h1>
+
+            <p>
+                Manage your certificate collections,
+                upload new events and organize achievements.
+            </p>
+
+        </section>
+
+        <!-- STATISTICS -->
+
+        <section class="stats-grid">
+
+            <div class="stat-card">
+                <div class="stat-icon">▤</div>
+                <p class="stat-label">TOTAL CERTIFICATES</p>
+                <h2 class="stat-value" id="total-certificates">—</h2>
+            </div>
+
+            <div class="stat-card">
+                <div class="stat-icon">▣</div>
+                <p class="stat-label">TOTAL EVENTS</p>
+                <h2 class="stat-value" id="total-events">—</h2>
+            </div>
+
+            <div class="stat-card">
+                <div class="stat-icon">✓</div>
+                <p class="stat-label">SYSTEM STATUS</p>
+                <h2 class="stat-value" style="font-size:23px;color:#6de4b0;">
+                    Active
+                </h2>
+            </div>
+
         </section>
 
         <!-- UPLOAD SECTION -->
 
         <section class="card">
-            <h2>Upload Certificates</h2>
 
-            <form method="POST" action="/admin/upload" enctype="multipart/form-data">
+            <div class="section-header">
 
-                <label for="event_name">Event Name</label>
+                <span class="section-tag">NEW COLLECTION</span>
 
-                <input
-                    id="event_name"
-                    type="text"
-                    name="event_name"
-                    placeholder="Enter Event Name"
-                    required
-                >
+                <h2>Upload Certificates</h2>
 
-                <label for="certificate_file">Select Certificate PDF</label>
+                <p>
+                    Upload a PDF containing your event certificates.
+                    CertiFind will process the pages and extract certificate names.
+                </p>
 
-                <div class="file-area">
-                    <p>Choose your event certificate PDF file below</p>
+            </div>
+
+            <form
+                method="POST"
+                action="/admin/upload"
+                enctype="multipart/form-data"
+            >
+
+                <div class="form-group">
+
+                    <label for="event_name">Event Name</label>
 
                     <input
-                        id="certificate_file"
-                        type="file"
-                        name="certificate_file"
-                        accept=".pdf,application/pdf"
+                        id="event_name"
+                        type="text"
+                        name="event_name"
+                        placeholder="e.g. Entrepreneurship Talk 2026"
                         required
                     >
+
                 </div>
 
-                <button type="submit">Upload Certificates →</button>
+                <div class="form-group">
+
+                    <label for="certificate_file">Certificate PDF</label>
+
+                    <div class="file-area">
+
+                        <div class="upload-icon">⇧</div>
+
+                        <h3>Select Your PDF File</h3>
+
+                        <p>
+                            Choose the PDF containing your event certificates.
+                        </p>
+
+                        <input
+                            id="certificate_file"
+                            type="file"
+                            name="certificate_file"
+                            accept=".pdf,application/pdf"
+                            required
+                        >
+
+                    </div>
+
+                </div>
+
+                <button type="submit" class="upload-button">
+                    Upload & Process Certificates →
+                </button>
 
             </form>
 
             <p class="note">
-                Upload your event certificates in PDF format.
+                Supported format: PDF. Each page will be processed as an individual certificate.
             </p>
+
         </section>
 
         <!-- CERTIFICATE MANAGEMENT -->
 
         <section class="card">
-            <h2>Certificate Management</h2>
+
+            <div class="section-header">
+
+                <span class="section-tag">YOUR COLLECTIONS</span>
+
+                <h2>Certificate Management</h2>
+
+                <p>
+                    View uploaded events, download individual certificates
+                    or manage your original PDF collections.
+                </p>
+
+            </div>
 
             <div id="certificate-list">
-                <p class="empty-state">Loading certificates...</p>
+                <p class="empty-state">Loading your certificate collections...</p>
             </div>
+
         </section>
 
     </main>
 
+    <footer>
+        © 2026 <span>CertiFind.</span> All Rights Reserved.
+    </footer>
+
     <!-- JAVASCRIPT -->
 
     <script>
+
         async function loadCertificates() {
 
             const list = document.getElementById("certificate-list");
+
+            const totalCertificates =
+                document.getElementById("total-certificates");
+
+            const totalEvents =
+                document.getElementById("total-events");
 
             try {
 
@@ -460,17 +796,13 @@
 
                 list.replaceChildren();
 
-                if (!Array.isArray(certificates) || certificates.length === 0) {
-
-                    const empty = document.createElement("p");
-                    empty.className = "empty-state";
-                    empty.textContent = "No certificates uploaded yet.";
-
-                    list.appendChild(empty);
-                    return;
+                if (!Array.isArray(certificates)) {
+                    throw new Error("Invalid certificate data");
                 }
 
-                // Group certificates by original uploaded PDF.
+                // UPDATE STATISTICS
+
+                totalCertificates.textContent = certificates.length;
 
                 const groupedFiles = new Map();
 
@@ -493,34 +825,52 @@
 
                 });
 
+                totalEvents.textContent = groupedFiles.size;
+
+                // EMPTY STATE
+
+                if (certificates.length === 0) {
+
+                    const empty = document.createElement("p");
+
+                    empty.className = "empty-state";
+                    empty.textContent =
+                        "No certificates uploaded yet. Upload your first event PDF to get started.";
+
+                    list.appendChild(empty);
+
+                    return;
+                }
+
+                // DISPLAY COLLECTIONS
+
                 groupedFiles.forEach(file => {
 
                     const item = document.createElement("div");
                     item.className = "certificate-item";
 
-                    // Event name
+                    const badge = document.createElement("span");
+                    badge.className = "event-badge";
+                    badge.textContent = "EVENT COLLECTION";
 
                     const heading = document.createElement("h3");
                     heading.textContent = file.event_name;
-
-                    // Certificate count
 
                     const countInfo = document.createElement("p");
                     countInfo.textContent =
                         "Total certificates: " + file.certificates.length;
 
-                    // Upload date
-
                     const uploadInfo = document.createElement("p");
-                    uploadInfo.textContent = "Uploaded: " + file.uploaded_at;
+                    uploadInfo.textContent =
+                        "Uploaded: " + file.uploaded_at;
 
-                    // Individual certificate section
+                    // INDIVIDUAL CERTIFICATES
 
                     const certificateBox = document.createElement("div");
                     certificateBox.className = "certificate-list";
 
                     const certificateHeading = document.createElement("h4");
-                    certificateHeading.textContent = "Individual Certificates";
+                    certificateHeading.textContent = "INDIVIDUAL CERTIFICATES";
 
                     certificateBox.appendChild(certificateHeading);
 
@@ -544,7 +894,7 @@
                             "/certificate/download/" +
                             encodeURIComponent(certificate.id);
 
-                        download.textContent = "Download certificate →";
+                        download.textContent = "↓ Download Certificate";
 
                         row.appendChild(name);
                         row.appendChild(download);
@@ -553,7 +903,7 @@
 
                     });
 
-                    // Original PDF download
+                    // ORIGINAL PDF DOWNLOAD
 
                     const downloadLink = document.createElement("a");
 
@@ -565,12 +915,12 @@
 
                     downloadLink.textContent = "↓ Download Original PDF";
 
-                    // Delete PDF button
+                    // DELETE COLLECTION
 
                     const deleteButton = document.createElement("button");
 
                     deleteButton.className = "delete-button";
-                    deleteButton.textContent = "Delete PDF";
+                    deleteButton.textContent = "Delete Collection";
 
                     deleteButton.addEventListener("click", async function() {
 
@@ -602,27 +952,26 @@
 
                             }
 
-                            alert(
-                                "PDF and its certificates deleted successfully!"
-                            );
+                            alert("Collection deleted successfully!");
 
                             await loadCertificates();
 
                         } catch (error) {
 
                             alert(
-                                "Could not delete the PDF: " + error.message
+                                "Could not delete the collection: " + error.message
                             );
 
                             deleteButton.disabled = false;
-                            deleteButton.textContent = "Delete PDF";
+                            deleteButton.textContent = "Delete Collection";
 
                         }
 
                     });
 
-                    // Add all elements
+                    // ADD ELEMENTS
 
+                    item.appendChild(badge);
                     item.appendChild(heading);
                     item.appendChild(countInfo);
                     item.appendChild(uploadInfo);
@@ -635,6 +984,9 @@
                 });
 
             } catch (error) {
+
+                totalCertificates.textContent = "—";
+                totalEvents.textContent = "—";
 
                 list.textContent =
                     "Could not load certificates. Please refresh the page or log in again.";

@@ -5,178 +5,284 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
 
-    <title>CertiFind - Find Your Certificate</title>
+    <title>CertiFind - Your Certificates, One Search Away</title>
 
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
 
     <style>
+        :root {
+            --bg: #030817;
+            --surface: #0b162b;
+            --surface-light: #111f38;
+            --blue: #168cff;
+            --blue-light: #9bdcff;
+            --purple: #6555ed;
+            --text: #f5f8ff;
+            --muted: #91a3bd;
+            --border: rgba(255,255,255,.1);
+        }
+
         * {
             box-sizing: border-box;
             margin: 0;
             padding: 0;
         }
 
+        html {
+            scroll-behavior: smooth;
+        }
+
         body {
             font-family: 'Inter', sans-serif;
-            color: #172554;
-            background: #f8faff;
+            color: var(--text);
+            background: var(--bg);
             min-height: 100vh;
             display: flex;
             flex-direction: column;
+            overflow-x: hidden;
         }
 
-        /* Navigation */
+        /* BACKGROUND GLOW */
+
+        .ambient {
+            position: fixed;
+            pointer-events: none;
+            z-index: -1;
+            border-radius: 50%;
+            filter: blur(120px);
+            opacity: .2;
+        }
+
+        .ambient-one {
+            width: 550px;
+            height: 450px;
+            background: #087fe8;
+            top: -250px;
+            left: -200px;
+        }
+
+        .ambient-two {
+            width: 500px;
+            height: 500px;
+            background: #4939d7;
+            bottom: -250px;
+            right: -200px;
+        }
+
+        /* NAVIGATION */
 
         header {
             width: 100%;
-            padding: 20px 7%;
+            padding: 19px 7%;
             display: flex;
             justify-content: space-between;
             align-items: center;
-            background: rgba(255,255,255,0.95);
-            border-bottom: 1px solid #e8eaf5;
+            background: rgba(3,8,23,.82);
+            border-bottom: 1px solid var(--border);
+            backdrop-filter: blur(20px);
             position: relative;
-            z-index: 2;
+            z-index: 5;
         }
 
         .logo {
-            font-size: 27px;
+            font-size: 26px;
             font-weight: 800;
-            letter-spacing: -1px;
-            background: linear-gradient(110deg, #2563eb, #7c3aed);
-            -webkit-background-clip: text;
-            background-clip: text;
-            color: transparent;
+            letter-spacing: -1.2px;
+            text-decoration: none;
+            color: white;
+        }
+
+        .logo span {
+            color: #62b9ff;
+        }
+
+        .nav-right {
+            display: flex;
+            align-items: center;
+            gap: 20px;
+        }
+
+        .nav-label {
+            font-size: 12px;
+            color: var(--muted);
+            text-decoration: none;
+            transition: .2s;
+        }
+
+        .nav-label:hover {
+            color: white;
         }
 
         .admin-button {
             text-decoration: none;
             color: white;
-            padding: 12px 21px;
-            border-radius: 10px;
-            font-size: 14px;
+            padding: 11px 19px;
+            border-radius: 30px;
+            font-size: 12px;
             font-weight: 700;
-            background: linear-gradient(110deg, #2563eb, #6544dc);
-            box-shadow: 0 5px 15px rgba(59, 91, 219, 0.2);
-            transition: 0.25s;
+            background: linear-gradient(110deg, #087fe8, #6251e8);
+            box-shadow: 0 5px 25px #087fe833;
+            transition: .25s;
         }
 
         .admin-button:hover {
             transform: translateY(-2px);
-            box-shadow: 0 8px 20px rgba(59, 91, 219, 0.3);
+            box-shadow: 0 8px 30px #087fe855;
         }
 
-        /* Hero Section */
+        /* MAIN */
 
         main {
             flex: 1;
+            width: 100%;
         }
+
+        /* HERO */
 
         .hero {
             position: relative;
             overflow: hidden;
             text-align: center;
-            padding: 85px 20px 105px;
-            background: linear-gradient(
-                120deg,
-                #1d4ed8 0%,
-                #4f46e5 50%,
-                #7c3aed 100%
-            );
-        }
-
-        .hero::before,
-        .hero::after {
-            content: "";
-            position: absolute;
-            border-radius: 50%;
-            background: rgba(255,255,255,0.08);
-            pointer-events: none;
+            padding: 105px 20px 175px;
+            background:
+                radial-gradient(
+                    ellipse 65% 55% at 50% 110%,
+                    rgba(33,146,255,.65),
+                    transparent 72%
+                ),
+                radial-gradient(
+                    ellipse 55% 50% at 50% 110%,
+                    rgba(172,221,255,.35),
+                    transparent 65%
+                ),
+                #030817;
         }
 
         .hero::before {
-            width: 360px;
-            height: 360px;
-            top: -180px;
-            left: -100px;
-        }
-
-        .hero::after {
-            width: 420px;
-            height: 420px;
-            bottom: -280px;
-            right: -100px;
+            content: "";
+            position: absolute;
+            width: 750px;
+            height: 350px;
+            bottom: -260px;
+            left: 50%;
+            transform: translateX(-50%);
+            background: #d8f2ff;
+            filter: blur(100px);
+            opacity: .17;
+            border-radius: 50%;
+            pointer-events: none;
         }
 
         .hero-content {
             position: relative;
             z-index: 1;
-            max-width: 800px;
+            max-width: 850px;
             margin: auto;
         }
 
         .eyebrow {
-            display: inline-block;
-            padding: 8px 15px;
-            margin-bottom: 23px;
-            border: 1px solid rgba(255,255,255,0.3);
-            background: rgba(255,255,255,0.12);
+            display: inline-flex;
+            align-items: center;
+            gap: 9px;
+            padding: 9px 16px;
+            margin-bottom: 27px;
+            border: 1px solid #ffffff22;
+            background: #ffffff09;
             border-radius: 30px;
-            color: #ffffff;
-            font-size: 12px;
+            color: #b8dfff;
+            font-size: 10px;
             font-weight: 700;
-            letter-spacing: 1px;
+            letter-spacing: 2px;
+            backdrop-filter: blur(12px);
+        }
+
+        .eyebrow-dot {
+            width: 6px;
+            height: 6px;
+            background: #48b5ff;
+            border-radius: 50%;
+            box-shadow: 0 0 12px #48b5ff;
         }
 
         .hero h1 {
             color: white;
-            font-size: clamp(36px, 5vw, 55px);
-            line-height: 1.15;
+            font-size: clamp(38px, 6vw, 68px);
+            line-height: 1.12;
             font-weight: 800;
-            letter-spacing: -2px;
-            margin-bottom: 19px;
+            letter-spacing: -3px;
+            margin-bottom: 22px;
+        }
+
+        .hero h1 span {
+            background: linear-gradient(
+                100deg,
+                #ffffff 5%,
+                #9bdcff 48%,
+                #599aff 100%
+            );
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
         }
 
         .hero p {
-            color: rgba(255,255,255,0.85);
-            font-size: 17px;
-            line-height: 1.7;
-            max-width: 560px;
+            color: #a1b3cb;
+            font-size: 15px;
+            line-height: 1.8;
+            max-width: 570px;
             margin: auto;
         }
 
-        /* Search Card */
+        /* SEARCH SECTION */
+
+        .search-wrapper {
+            position: relative;
+            z-index: 2;
+            max-width: 740px;
+            width: calc(100% - 40px);
+            margin: -75px auto 95px;
+        }
 
         .search-card {
-            position: relative;
-            z-index: 1;
-            max-width: 680px;
-            width: calc(100% - 40px);
-            margin: -55px auto 65px;
             padding: 38px;
-            background: white;
-            border: 1px solid #eef0f8;
+            background: linear-gradient(
+                145deg,
+                rgba(18,33,58,.96),
+                rgba(7,17,35,.97)
+            );
+            border: 1px solid #ffffff1b;
             border-radius: 20px;
-            box-shadow: 0 18px 55px rgba(30, 41, 100, 0.12);
+            box-shadow:
+                0 25px 80px #00000065,
+                0 0 50px #087fe817;
+            backdrop-filter: blur(20px);
         }
 
         .card-heading {
-            margin-bottom: 27px;
+            margin-bottom: 30px;
+        }
+
+        .section-tag {
+            display: inline-block;
+            font-size: 10px;
+            letter-spacing: 2px;
+            font-weight: 700;
+            color: #69bcff;
+            margin-bottom: 12px;
         }
 
         .card-heading h2 {
-            color: #172554;
-            font-size: 22px;
-            font-weight: 800;
-            margin-bottom: 8px;
+            color: #ffffff;
+            font-size: 23px;
+            font-weight: 700;
+            margin-bottom: 9px;
         }
 
         .card-heading p {
-            color: #8490a8;
-            font-size: 14px;
-            line-height: 1.6;
+            color: #879bb6;
+            font-size: 13px;
+            line-height: 1.7;
         }
 
         .form-group {
@@ -185,166 +291,278 @@
 
         label {
             display: block;
-            font-size: 14px;
-            font-weight: 700;
-            color: #334155;
-            margin-bottom: 9px;
+            font-size: 12px;
+            font-weight: 600;
+            color: #dce9fa;
+            margin-bottom: 10px;
         }
 
         input {
             width: 100%;
             padding: 16px;
-            border: 1px solid #dce2ef;
-            background: #fafbff;
+            border: 1px solid #ffffff18;
+            background: #050f21;
             border-radius: 10px;
-            font-size: 15px;
+            font-size: 14px;
             font-family: inherit;
-            color: #172554;
-            transition: 0.2s;
+            color: white;
+            outline: none;
+            transition: .25s;
         }
 
         input::placeholder {
-            color: #a0a9ba;
+            color: #61748e;
         }
 
         input:focus {
-            outline: none;
-            border-color: #6366f1;
-            background: white;
-            box-shadow: 0 0 0 4px rgba(99,102,241,0.10);
+            border-color: #279dff;
+            background: #0a1a31;
+            box-shadow: 0 0 0 3px #168cff18;
         }
 
         .search-button {
             width: 100%;
-            padding: 17px;
+            padding: 16px;
             margin-top: 7px;
             border: none;
             border-radius: 10px;
             color: white;
-            font-size: 16px;
+            font-size: 14px;
             font-weight: 700;
             font-family: inherit;
             cursor: pointer;
-            background: linear-gradient(110deg, #2563eb, #7042df);
-            box-shadow: 0 7px 18px rgba(67, 76, 219, 0.22);
-            transition: 0.25s;
+            background: linear-gradient(110deg, #087fe8, #6251e8);
+            box-shadow: 0 8px 28px #126eea35;
+            transition: .25s;
         }
 
         .search-button:hover {
             transform: translateY(-2px);
-            box-shadow: 0 10px 24px rgba(67, 76, 219, 0.3);
+            box-shadow: 0 12px 32px #126eea55;
         }
 
         .search-button:disabled {
-            opacity: 0.65;
+            opacity: .6;
             cursor: not-allowed;
             transform: none;
         }
 
-        /* Search Results */
+        .search-note {
+            margin-top: 18px;
+            text-align: center;
+            font-size: 11px;
+            color: #71849e;
+        }
+
+        /* RESULTS */
 
         #results {
-            max-width: 680px;
+            max-width: 740px;
             width: calc(100% - 40px);
-            margin: -30px auto 60px;
+            margin: -45px auto 85px;
+            scroll-margin-top: 30px;
         }
 
         #results h2 {
-            font-size: 22px;
-            margin-bottom: 18px;
-            color: #172554;
-        }
-
-        .result-item {
-            background: white;
-            border: 1px solid #e8eaf5;
-            padding: 23px;
-            margin-bottom: 14px;
-            border-radius: 13px;
-            box-shadow: 0 5px 18px rgba(30,41,100,0.04);
-        }
-
-        .result-item h3 {
-            color: #4338ca;
-            font-size: 17px;
-            margin-bottom: 9px;
-        }
-
-        .result-item p {
-            color: #64748b;
-            font-size: 14px;
-        }
-
-        .download-link {
-            display: inline-block;
-            margin-top: 17px;
-            padding: 11px 17px;
-            background: #eef2ff;
-            color: #4338ca;
-            text-decoration: none;
-            border-radius: 8px;
-            font-size: 13px;
-            font-weight: 700;
-            transition: 0.2s;
-        }
-
-        .download-link:hover {
-            background: #4338ca;
+            font-size: 23px;
+            margin-bottom: 20px;
             color: white;
         }
 
+        .result-item {
+            position: relative;
+            overflow: hidden;
+            background: linear-gradient(
+                135deg,
+                #111f38,
+                #0b162a
+            );
+            border: 1px solid #ffffff13;
+            padding: 24px;
+            margin-bottom: 15px;
+            border-radius: 14px;
+            box-shadow: 0 10px 30px #00000022;
+            transition: .25s;
+        }
+
+        .result-item:hover {
+            border-color: #299bff65;
+            transform: translateY(-3px);
+            box-shadow: 0 15px 35px #087fe819;
+        }
+
+        .result-item h3 {
+            color: #e8f5ff;
+            font-size: 17px;
+            margin-bottom: 10px;
+            overflow-wrap: anywhere;
+        }
+
+        .result-item p {
+            color: #8fa4bf;
+            font-size: 12px;
+            line-height: 1.7;
+        }
+
+        .result-label {
+            display: inline-block;
+            color: #70c5ff;
+            background: #168cff15;
+            border: 1px solid #168cff30;
+            padding: 6px 10px;
+            border-radius: 30px;
+            font-size: 9px;
+            font-weight: 700;
+            letter-spacing: 1px;
+            margin-bottom: 13px;
+        }
+
+        .download-link {
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            margin-top: 19px;
+            padding: 11px 16px;
+            background: linear-gradient(110deg, #087fe8, #6251e8);
+            color: white;
+            text-decoration: none;
+            border-radius: 8px;
+            font-size: 11px;
+            font-weight: 700;
+            box-shadow: 0 5px 18px #087fe82c;
+            transition: .2s;
+        }
+
+        .download-link:hover {
+            box-shadow: 0 8px 25px #087fe855;
+            transform: translateY(-2px);
+        }
+
         .message {
-            padding: 22px;
+            padding: 25px;
             margin-bottom: 20px;
             border-radius: 12px;
-            background: white;
-            border: 1px solid #e8eaf5;
-            color: #64748b;
+            background: #0c1a30;
+            border: 1px solid #ffffff15;
+            color: #a1b3cb;
             text-align: center;
-            line-height: 1.6;
+            font-size: 13px;
+            line-height: 1.8;
         }
 
-        /* Footer */
+        /* BOTTOM INFO */
+
+        .bottom-info {
+            max-width: 900px;
+            margin: 0 auto 90px;
+            padding: 0 25px;
+            text-align: center;
+        }
+
+        .bottom-info h2 {
+            color: white;
+            font-size: 23px;
+            margin-bottom: 12px;
+        }
+
+        .bottom-info p {
+            color: #8498b3;
+            font-size: 13px;
+            line-height: 1.8;
+            max-width: 600px;
+            margin: auto;
+        }
+
+        .info-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 15px;
+            margin-top: 30px;
+        }
+
+        .info-item {
+            padding: 24px 15px;
+            background: linear-gradient(145deg, #101f38, #0a1427);
+            border: 1px solid #ffffff12;
+            border-radius: 13px;
+        }
+
+        .info-icon {
+            font-size: 22px;
+            margin-bottom: 12px;
+        }
+
+        .info-item h3 {
+            font-size: 13px;
+            margin-bottom: 8px;
+            color: #e5f2ff;
+        }
+
+        .info-item p {
+            font-size: 11px;
+            color: #8095b1;
+        }
+
+        /* FOOTER */
 
         footer {
-            padding: 26px 20px;
+            padding: 27px 20px;
             text-align: center;
-            background: white;
-            border-top: 1px solid #edf0f7;
-            color: #8490a8;
-            font-size: 13px;
+            background: #050c1b;
+            border-top: 1px solid #ffffff12;
+            color: #71849e;
+            font-size: 11px;
         }
 
-        /* Mobile Responsive */
+        footer span {
+            color: #7bc5ff;
+        }
 
-        @media (max-width: 600px) {
+        /* RESPONSIVE */
+
+        @media (max-width: 650px) {
             header {
                 padding: 17px 5%;
             }
 
             .logo {
-                font-size: 23px;
+                font-size: 22px;
+            }
+
+            .nav-label {
+                display: none;
             }
 
             .admin-button {
                 padding: 10px 13px;
-                font-size: 12px;
+                font-size: 10px;
             }
 
             .hero {
-                padding: 70px 20px 90px;
+                padding: 85px 20px 130px;
             }
 
             .hero h1 {
-                letter-spacing: -1.5px;
+                font-size: 40px;
+                letter-spacing: -2px;
             }
 
             .hero p {
-                font-size: 14px;
+                font-size: 13px;
+            }
+
+            .eyebrow {
+                font-size: 9px;
+                letter-spacing: 1.4px;
+            }
+
+            .search-wrapper {
+                margin-top: -65px;
+                margin-bottom: 75px;
             }
 
             .search-card {
-                padding: 27px 22px;
+                padding: 27px 21px;
                 border-radius: 16px;
             }
 
@@ -359,95 +577,209 @@
             .search-button {
                 padding: 15px;
             }
+
+            #results {
+                margin-top: -30px;
+            }
+
+            .result-item {
+                padding: 20px;
+            }
+
+            .info-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .bottom-info {
+                margin-bottom: 65px;
+            }
+        }
+
+        @media (prefers-reduced-motion: reduce) {
+            *, *::before, *::after {
+                scroll-behavior: auto !important;
+                transition-duration: .01ms !important;
+            }
         }
     </style>
 </head>
 
 <body>
 
-    <header>
-        <h2 class="logo">CertiFind.</h2>
+    <div class="ambient ambient-one"></div>
+    <div class="ambient ambient-two"></div>
 
-        <a href="/admin" class="admin-button">
-            Admin Dashboard →
+    <!-- NAVIGATION -->
+
+    <header>
+
+        <a href="/" class="logo">
+            Certi<span>Find.</span>
         </a>
+
+        <div class="nav-right">
+            <a href="#search" class="nav-label">Find Certificate</a>
+
+            <a href="/admin" class="admin-button">
+                Admin Dashboard →
+            </a>
+        </div>
+
     </header>
 
     <main>
+
+        <!-- HERO -->
 
         <section class="hero">
 
             <div class="hero-content">
 
                 <span class="eyebrow">
+                    <span class="eyebrow-dot"></span>
                     YOUR CERTIFICATE, JUST A SEARCH AWAY
                 </span>
 
                 <h1>
                     Your Certificates,<br>
-                    One Search Away.
+                    <span>One Search Away.</span>
                 </h1>
 
                 <p>
-                    Find and download your event certificates easily.
-                    Enter your details below to get started.
+                    Every achievement deserves to be remembered.
+                    Find and download your event certificates
+                    easily with CertiFind.
                 </p>
 
             </div>
 
         </section>
 
-        <section class="search-card">
+        <!-- SEARCH FORM -->
 
-            <div class="card-heading">
-                <h2>Find Your Certificate</h2>
-                <p>Enter your details to search for your certificate.</p>
+        <section class="search-wrapper" id="search">
+
+            <div class="search-card">
+
+                <div class="card-heading">
+
+                    <span class="section-tag">
+                        CERTIFICATE SEARCH
+                    </span>
+
+                    <h2>Find Your Certificate</h2>
+
+                    <p>
+                        Enter your full name and event name
+                        to find your certificate.
+                    </p>
+
+                </div>
+
+                <form id="searchForm">
+
+                    <div class="form-group">
+
+                        <label for="personName">
+                            Your Full Name
+                        </label>
+
+                        <input
+                            type="text"
+                            id="personName"
+                            placeholder="e.g. John Smith"
+                            autocomplete="name"
+                            required
+                        >
+
+                    </div>
+
+                    <div class="form-group">
+
+                        <label for="eventName">
+                            Event Name
+                        </label>
+
+                        <input
+                            type="text"
+                            id="eventName"
+                            placeholder="Enter the event name"
+                            required
+                        >
+
+                    </div>
+
+                    <button
+                        type="submit"
+                        class="search-button"
+                        id="searchButton"
+                    >
+                        Search My Certificate →
+                    </button>
+
+                </form>
+
+                <p class="search-note">
+                    Enter the name used during event registration.
+                </p>
+
             </div>
-
-            <form id="searchForm">
-
-                <div class="form-group">
-                    <label for="personName">Your Full Name</label>
-
-                    <input
-                        type="text"
-                        id="personName"
-                        placeholder="e.g. John Smith"
-                        autocomplete="name"
-                        required
-                    >
-                </div>
-
-                <div class="form-group">
-                    <label for="eventName">Event Name</label>
-
-                    <input
-                        type="text"
-                        id="eventName"
-                        placeholder="Enter the event name"
-                        required
-                    >
-                </div>
-
-                <button
-                    type="submit"
-                    class="search-button"
-                    id="searchButton"
-                >
-                    Search My Certificate →
-                </button>
-
-            </form>
 
         </section>
 
-        <section id="results"></section>
+        <!-- SEARCH RESULTS -->
+
+        <section id="results" aria-live="polite"></section>
+
+        <!-- INFORMATION SECTION -->
+
+        <section class="bottom-info">
+
+            <span class="section-tag">
+                SIMPLE. FAST. ACCESSIBLE.
+            </span>
+
+            <h2>Your Achievements, Always Within Reach.</h2>
+
+            <p>
+                CertiFind makes finding your event certificates
+                simple. Search by your name and event, then
+                download your certificate whenever you need it.
+            </p>
+
+            <div class="info-grid">
+
+                <div class="info-item">
+                    <div class="info-icon">⌕</div>
+                    <h3>Easy Search</h3>
+                    <p>Find certificates using your name and event details.</p>
+                </div>
+
+                <div class="info-item">
+                    <div class="info-icon">✧</div>
+                    <h3>Quick Access</h3>
+                    <p>Get access to your available certificates in seconds.</p>
+                </div>
+
+                <div class="info-item">
+                    <div class="info-icon">↓</div>
+                    <h3>Instant Download</h3>
+                    <p>Download your certificate whenever you need it.</p>
+                </div>
+
+            </div>
+
+        </section>
 
     </main>
 
+    <!-- FOOTER -->
+
     <footer>
-        <p>© 2026 CertiFind. All Rights Reserved.</p>
+        <p>© 2026 <span>CertiFind.</span> All Rights Reserved.</p>
     </footer>
+
+    <!-- SEARCH FUNCTIONALITY -->
 
     <script>
 
@@ -464,14 +796,21 @@
 
             if (!name || !eventName) {
                 results.className = "message";
-                results.textContent = "Please enter your name and event name.";
+                results.textContent =
+                    "Please enter your name and event name.";
                 return;
             }
 
             searchButton.disabled = true;
             searchButton.textContent = "Searching...";
+
             results.className = "message";
             results.textContent = "Searching for your certificate...";
+
+            results.scrollIntoView({
+                behavior: "smooth",
+                block: "start"
+            });
 
             try {
 
@@ -488,7 +827,7 @@
                 results.replaceChildren();
                 results.className = "";
 
-                if (certificates.length === 0) {
+                if (!Array.isArray(certificates) || certificates.length === 0) {
 
                     results.className = "message";
                     results.textContent =
@@ -506,21 +845,27 @@
                     const item = document.createElement("div");
                     item.className = "result-item";
 
+                    const badge = document.createElement("span");
+                    badge.className = "result-label";
+                    badge.textContent = "CERTIFICATE FOUND";
+
                     const nameHeading = document.createElement("h3");
                     nameHeading.textContent =
                         certificate.certificate_name || "Certificate";
 
                     const eventParagraph = document.createElement("p");
                     eventParagraph.textContent =
-                        "Event: " + certificate.event_name;
+                        "Event: " + (certificate.event_name || "");
 
                     const downloadLink = document.createElement("a");
                     downloadLink.className = "download-link";
+
                     downloadLink.href =
-                        `/certificate/download/${certificate.id}`;
+                        `/certificate/download/${encodeURIComponent(certificate.id)}`;
 
                     downloadLink.textContent = "↓ Download Certificate";
 
+                    item.appendChild(badge);
                     item.appendChild(nameHeading);
                     item.appendChild(eventParagraph);
                     item.appendChild(downloadLink);

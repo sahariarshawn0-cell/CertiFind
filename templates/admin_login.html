@@ -6,108 +6,393 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Admin Login - CertiFind</title>
 
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+
     <style>
         * {
             box-sizing: border-box;
+            margin: 0;
+            padding: 0;
         }
 
         body {
-            margin: 0;
-            font-family: Arial, sans-serif;
-            background: #f1f5f9;
+            font-family: 'Inter', sans-serif;
             min-height: 100vh;
+            background: #030817;
+            color: #ffffff;
             display: flex;
             justify-content: center;
             align-items: center;
+            padding: 25px;
+            overflow: hidden;
+            position: relative;
         }
+
+        /* BACKGROUND GLOW */
+
+        body::before {
+            content: "";
+            position: absolute;
+            width: 700px;
+            height: 500px;
+            background: #087dce;
+            filter: blur(150px);
+            opacity: .25;
+            top: -250px;
+            left: -200px;
+            border-radius: 50%;
+            pointer-events: none;
+        }
+
+        body::after {
+            content: "";
+            position: absolute;
+            width: 650px;
+            height: 450px;
+            background: #3454e8;
+            filter: blur(160px);
+            opacity: .22;
+            bottom: -250px;
+            right: -180px;
+            border-radius: 50%;
+            pointer-events: none;
+        }
+
+        /* HOME BUTTON */
+
+        .home-link {
+            position: absolute;
+            top: 30px;
+            left: 7%;
+            color: #c6d8f2;
+            text-decoration: none;
+            font-size: 13px;
+            font-weight: 600;
+            padding: 11px 17px;
+            border: 1px solid #ffffff20;
+            border-radius: 30px;
+            background: #ffffff08;
+            backdrop-filter: blur(12px);
+            transition: .3s;
+            z-index: 2;
+        }
+
+        .home-link:hover {
+            background: #ffffff15;
+            border-color: #55aaff;
+            color: white;
+        }
+
+        /* LOGIN CARD */
 
         .login-box {
-            background: white;
-            width: 90%;
-            max-width: 420px;
-            padding: 40px;
-            border-radius: 15px;
-            box-shadow: 0 10px 30px #00000012;
+            width: 100%;
+            max-width: 440px;
+            padding: 45px 40px;
+            border-radius: 22px;
+            background: linear-gradient(
+                145deg,
+                #101c33e8,
+                #081225ed
+            );
+            border: 1px solid #ffffff18;
+            box-shadow:
+                0 25px 80px #00000070,
+                0 0 45px #087dce12;
+            backdrop-filter: blur(20px);
+            position: relative;
+            z-index: 1;
         }
 
-        h1 {
-            color: #2563eb;
+        /* BRANDING */
+
+        .brand {
             text-align: center;
+            margin-bottom: 35px;
         }
 
-        p {
-            text-align: center;
-            color: #64748b;
-            margin-bottom: 30px;
+        .brand-icon {
+            width: 55px;
+            height: 55px;
+            margin: 0 auto 18px;
+            border-radius: 16px;
+            background: linear-gradient(135deg, #168cff, #6655f0);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 25px;
+            font-weight: 800;
+            color: white;
+            box-shadow: 0 0 35px #168cff55;
+        }
+
+        .brand h1 {
+            font-size: 30px;
+            font-weight: 800;
+            letter-spacing: -1.2px;
+            background: linear-gradient(
+                100deg,
+                #ffffff,
+                #a8d9ff,
+                #8b9cff
+            );
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+
+        .brand p {
+            color: #8da1bd;
+            font-size: 13px;
+            margin-top: 10px;
+        }
+
+        .divider {
+            width: 45px;
+            height: 3px;
+            margin: 20px auto 0;
+            border-radius: 5px;
+            background: linear-gradient(90deg, #168cff, #7962ff);
+        }
+
+        /* FORM */
+
+        .form-title {
+            font-size: 19px;
+            font-weight: 700;
+            margin-bottom: 7px;
+        }
+
+        .form-description {
+            color: #8496b1;
+            font-size: 13px;
+            margin-bottom: 27px;
+            line-height: 1.6;
         }
 
         label {
             display: block;
-            margin-bottom: 8px;
-            font-weight: bold;
+            margin-bottom: 9px;
+            color: #d7e4f7;
+            font-size: 13px;
+            font-weight: 600;
+        }
+
+        .input-group {
+            margin-bottom: 21px;
         }
 
         input {
             width: 100%;
-            padding: 13px;
-            margin-bottom: 20px;
-            border: 1px solid #cbd5e1;
-            border-radius: 8px;
-            font-size: 16px;
+            padding: 15px 16px;
+            border: 1px solid #ffffff1c;
+            border-radius: 10px;
+            background: #071225;
+            color: white;
+            font-family: inherit;
+            font-size: 14px;
+            outline: none;
+            transition: .25s;
         }
 
-        button {
-            width: 100%;
-            padding: 14px;
-            background: #2563eb;
-            color: white;
+        input::placeholder {
+            color: #64748b;
+        }
+
+        input:focus {
+            border-color: #289dff;
+            box-shadow: 0 0 0 3px #168cff18;
+            background: #0a1930;
+        }
+
+        .password-wrapper {
+            position: relative;
+        }
+
+        .password-wrapper input {
+            padding-right: 65px;
+        }
+
+        .toggle-password {
+            position: absolute;
+            right: 14px;
+            top: 50%;
+            transform: translateY(-50%);
+            background: none;
             border: none;
-            border-radius: 8px;
-            font-size: 16px;
+            color: #7fa5d4;
+            font-family: inherit;
+            font-size: 12px;
+            font-weight: 600;
             cursor: pointer;
         }
 
-        button:hover {
-            background: #1d4ed8;
+        .toggle-password:hover {
+            color: white;
+        }
+
+        /* LOGIN BUTTON */
+
+        .login-button {
+            width: 100%;
+            padding: 15px;
+            margin-top: 7px;
+            border: none;
+            border-radius: 10px;
+            background: linear-gradient(110deg, #087fe8, #6251e8);
+            color: white;
+            font-family: inherit;
+            font-size: 15px;
+            font-weight: 700;
+            cursor: pointer;
+            box-shadow: 0 8px 25px #126eea35;
+            transition: .3s;
+        }
+
+        .login-button:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 12px 30px #126eea55;
+        }
+
+        .login-button:active {
+            transform: translateY(0);
+        }
+
+        /* FOOTER */
+
+        .footer {
+            text-align: center;
+            margin-top: 28px;
+            color: #63748e;
+            font-size: 11px;
+            line-height: 1.6;
+        }
+
+        .footer span {
+            color: #8ebdff;
+        }
+
+        /* RESPONSIVE */
+
+        @media (max-width: 500px) {
+            body {
+                padding: 20px;
+            }
+
+            .login-box {
+                padding: 35px 25px;
+            }
+
+            .home-link {
+                top: 18px;
+                left: 20px;
+            }
+
+            .brand h1 {
+                font-size: 27px;
+            }
         }
     </style>
 </head>
 
 <body>
 
-    <div class="login-box">
+    <a href="/" class="home-link">← Back to Home</a>
 
-        <h1>CertiFind</h1>
+    <main class="login-box">
 
-        <p>Admin Login Portal</p>
+        <div class="brand">
+
+            <div class="brand-icon">C</div>
+
+            <h1>CertiFind.</h1>
+
+            <p>Certificate Management System</p>
+
+            <div class="divider"></div>
+
+        </div>
+
+        <h2 class="form-title">Welcome Back</h2>
+
+        <p class="form-description">
+            Sign in to access your administration dashboard.
+        </p>
 
         <form method="POST" action="/admin/login">
 
-            <label>Username</label>
+            <div class="input-group">
 
-            <input
-                type="text"
-                name="username"
-                placeholder="Enter Admin Username"
-                required
-            >
+                <label for="username">Username</label>
 
-            <label>Password</label>
+                <input
+                    id="username"
+                    type="text"
+                    name="username"
+                    placeholder="Enter Admin Username"
+                    autocomplete="username"
+                    required
+                >
 
-            <input
-                type="password"
-                name="password"
-                placeholder="Enter Admin Password"
-                required
-            >
+            </div>
 
-            <button type="submit">
-                Login
+            <div class="input-group">
+
+                <label for="password">Password</label>
+
+                <div class="password-wrapper">
+
+                    <input
+                        id="password"
+                        type="password"
+                        name="password"
+                        placeholder="Enter Admin Password"
+                        autocomplete="current-password"
+                        required
+                    >
+
+                    <button
+                        type="button"
+                        class="toggle-password"
+                        id="togglePassword"
+                    >
+                        Show
+                    </button>
+
+                </div>
+
+            </div>
+
+            <button type="submit" class="login-button">
+                Sign In to Dashboard →
             </button>
 
         </form>
 
-    </div>
+        <div class="footer">
+            Protected Admin Access<br>
+            <span>© 2026 CertiFind.</span> All rights reserved.
+        </div>
+
+    </main>
+
+    <script>
+        const passwordInput = document.getElementById("password");
+        const toggleButton = document.getElementById("togglePassword");
+
+        toggleButton.addEventListener("click", function () {
+
+            if (passwordInput.type === "password") {
+                passwordInput.type = "text";
+                toggleButton.textContent = "Hide";
+            } else {
+                passwordInput.type = "password";
+                toggleButton.textContent = "Show";
+            }
+
+        });
+    </script>
 
 </body>
 </html>
