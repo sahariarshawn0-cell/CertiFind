@@ -102,6 +102,7 @@ def storage_download(path: str) -> bytes:
 # OCR AND PDF PROCESSING
 # ============================================================
 
+
 def extract_text_from_pdf(pdf_path: Path) -> str:
     if not tesseract_cmd:
         raise RuntimeError(
@@ -111,27 +112,78 @@ def extract_text_from_pdf(pdf_path: Path) -> str:
 
     extracted_text = ""
     pdf_document = fitz.open(pdf_path)
+
     try:
         for page in pdf_document:
-            pix = page.get_pixmap(matrix=fitz.Matrix(2, 2), alpha=False)
-            image = Image.frombytes("RGB", [pix.width, pix.height], pix.samples)
-            extracted_text += pytesseract.image_to_string(image) + "\n"
+            # Render at higher resolution for better OCR
+            pix = page.get_pixmap(
+                matrix=fitz.Matrix(3, 3),
+                alpha=False
+            )
+
+            image = Image.frombytes(
+                "RGB",
+                [pix.width, pix.height],
+                pix.samples
+            )
+
+            # Improve image contrast for OCR
+            image = image.convert("L")
+            image = image.point(
+                lambda pixel: 255 if pixel > 160 else 0
+            )
+
+            # Read the certificate text
+            text = pytesseract.image_to_string(
+                image,
+                config="--oem 3 --psm 11"
+            )
+
+            extracted_text += text + "\n"
+
     finally:
         pdf_document.close()
+
     return extracted_text
 
 
 def extract_certificate_name(text: str) -> str:
+
+    # Pattern 1: Previous certificate format
     match = re.search(
         r"This Certificate is awarded to\s*([\s\S]*?)(?:\n|$)",
         text,
         re.IGNORECASE,
     )
+
     if match:
         name = re.sub(r"\s+", " ", match.group(1)).strip()
         if name:
             return name
+
+    # Pattern 2: Certificate of Appreciation format
+    match = re.search(
+        r"Certificate\s+Of\s+Appreciation\s*([\s\S]*?)"
+        r"For\s+being\s+promoted\s+to",
+        text,
+        re.IGNORECASE,
+    )
+
+    if match:
+        name = re.sub(r"\s+", " ", match.group(1)).strip()
+
+        # Remove unwanted OCR text
+        name = re.sub(
+            r"^(?:[^\w]*\s*)",
+            "",
+            name
+        )
+
+        if name and len(name) <= 60:
+            return name
+
     return "Unknown"
+
 
 
 def process_certificates(pdf_path: Path, output_folder: Path) -> list[dict]:
