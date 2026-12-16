@@ -42,6 +42,11 @@ supabase_client = create_client(SUPABASE_URL, SUPABASE_SECRET_KEY)
 storage_bucket = supabase_client.storage.from_(SUPABASE_BUCKET)
 
 app = FastAPI(title="CertiFind")
+app.mount(
+    "/static",
+    StaticFiles(directory=BASE_DIR / "static"),
+    name="static"
+)
 
 app.mount(
     "/static",
