@@ -78,15 +78,13 @@
             z-index: 10;
         }
 
-        header h2 {
-            font-size: 25px;
-            font-weight: 800;
-            letter-spacing: -1px;
-            color: white;
-        }
-
-        header h2 span {
-            color: #62b9ff;
+        .header-logo {
+            display: block;
+            width: 190px;
+            max-width: 45%;
+            height: auto;
+            max-height: 52px;
+            object-fit: contain;
         }
 
         .header-actions {
@@ -541,10 +539,6 @@
                 padding: 16px 5%;
             }
 
-            header h2 {
-                font-size: 19px;
-            }
-
             .header-actions {
                 gap: 8px;
             }
@@ -609,7 +603,13 @@
 
     <header>
 
-        <h2>Certi<span>Find.</span></h2>
+        <a href="/" aria-label="CertiFind home">
+            <img
+                src="/static/logo.webp"
+                alt="CertiFind Logo"
+                class="header-logo"
+            >
+        </a>
 
         <div class="header-actions">
             <a class="home-link" href="/">← Back to Home</a>

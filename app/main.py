@@ -10,6 +10,7 @@ import pymupdf as fitz
 import pytesseract
 from dotenv import load_dotenv
 from fastapi import FastAPI, File, Form, HTTPException, Request, UploadFile
+from fastapi.staticfiles import StaticFiles
 from fastapi.responses import HTMLResponse, RedirectResponse, Response
 from PIL import Image
 from starlette.middleware.sessions import SessionMiddleware

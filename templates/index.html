@@ -87,15 +87,17 @@
         }
 
         .logo {
-            font-size: 26px;
-            font-weight: 800;
-            letter-spacing: -1.2px;
+            display: flex;
+            align-items: center;
             text-decoration: none;
-            color: white;
         }
 
-        .logo span {
-            color: #62b9ff;
+        .logo img {
+            height: 48px;
+            width: auto;
+            max-width: 190px;
+            object-fit: contain;
+            display: block;
         }
 
         .nav-right {
@@ -525,10 +527,6 @@
                 padding: 17px 5%;
             }
 
-            .logo {
-                font-size: 22px;
-            }
-
             .nav-label {
                 display: none;
             }
@@ -613,8 +611,8 @@
 
     <header>
 
-        <a href="/" class="logo">
-            Certi<span>Find.</span>
+        <a href="/" class="logo" aria-label="CertiFind home">
+            <img src="/static/logo.webp" alt="CertiFind Logo">
         </a>
 
         <div class="nav-right">
